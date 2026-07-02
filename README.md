@@ -28,7 +28,7 @@ Open the folder through a local web server so webcam access works.
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/gender-age-ai-studio/`
+Then open `https://wandana-vasho.github.io/Gender-age-ai-studio/
 
 ### Option 2
 
