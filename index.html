@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionForge AI | Gender Prediction & Age Estimation</title>
+  <meta
+    name="description"
+    content="A cinematic AI demo for gender prediction and age estimation using an interactive, explainable vision pipeline."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-spotlight" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+  <div class="scan-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home">
+      <span class="brand-mark">VF</span>
+      <span>
+        <strong>VisionForge AI</strong>
+        <small>Age + Gender Intelligence Lab</small>
+      </span>
+    </a>
+
+    <nav class="topnav">
+      <a href="#lab">Lab</a>
+      <a href="#results">Results</a>
+      <a href="#explain">Explain</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#ethics">Ethics</a>
+      <a href="#submission">Submission</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="ghost-btn" id="load-demo" type="button">Load Demo</button>
+      <button class="primary-btn" id="export-report" type="button">Export Report</button>
+    </div>
+  </header>
+
+  <nav class="slide-nav" id="slide-nav" aria-label="Sections"></nav>
+
+  <main>
+    <section class="slide hero" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">FAANG-style product demo</p>
+        <h1>Gender Prediction & Age Estimation using AI</h1>
+        <p class="lead">
+          A cinematic, explainable computer-vision experience with upload, webcam capture,
+          feature analysis, history tracking, and polished visuals designed for internship submission.
+        </p>
+        <div class="hero-pills">
+          <span>Upload or camera input</span>
+          <span>Real-time feature extraction</span>
+          <span>Local report export</span>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric">
+            <strong>7</strong>
+            <span>Sections in a scroll story</span>
+          </div>
+          <div class="metric">
+            <strong>100%</strong>
+            <span>Browser-based demo flow</span>
+          </div>
+          <div class="metric">
+            <strong>Local</strong>
+            <span>Private history storage</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-tilt>
+        <div class="scanner-shell">
+          <div class="scanner-ring ring-one"></div>
+          <div class="scanner-ring ring-two"></div>
+          <div class="scanner-card">
+            <div class="scanner-header">
+              <span class="status-dot"></span>
+              <span>Model Studio</span>
+            </div>
+            <img id="hero-preview" alt="Preview of the current sample" />
+            <div class="scanner-footer">
+              <span>Age span</span>
+              <strong id="hero-age">--</strong>
+            </div>
+          </div>
+          <div class="scanner-float float-a">Explainable AI</div>
+          <div class="scanner-float float-b">Face or voice-ready pipeline</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="lab">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Live Lab</p>
+        <h2>Upload an image, capture from webcam, or use a polished demo portrait.</h2>
+      </div>
+
+      <div class="lab-grid">
+        <article class="panel dropzone reveal" id="dropzone">
+          <input id="file-input" type="file" accept="image/*" hidden />
+          <div class="dropzone-copy">
+            <span class="drop-icon">⬆</span>
+            <h3>Drop an image here</h3>
+            <p>PNG, JPG, or WEBP. The app analyzes the image locally in your browser.</p>
+          </div>
+          <div class="dropzone-actions">
+            <button class="primary-btn" id="choose-file" type="button">Choose File</button>
+            <button class="ghost-btn" id="capture-btn" type="button">Start Camera</button>
+          </div>
+        </article>
+
+        <article class="panel preview-panel reveal">
+          <div class="panel-head">
+            <h3>Preview canvas</h3>
+            <span id="source-label">Demo portrait</span>
+          </div>
+          <div class="preview-stage">
+            <img id="analysis-preview" alt="Selected image preview" />
+            <video id="camera-video" autoplay playsinline muted hidden></video>
+            <div class="preview-frame"></div>
+            <div class="preview-scan"></div>
+          </div>
+          <div class="sample-row">
+            <button class="sample-chip" data-sample="studio" type="button">Studio</button>
+            <button class="sample-chip" data-sample="lowlight" type="button">Low light</button>
+            <button class="sample-chip" data-sample="contrast" type="button">High contrast</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" id="results">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Model Output</p>
+        <h2>Prediction cards, confidence scoring, and quality indicators.</h2>
+      </div>
+
+      <div class="results-grid">
+        <article class="result-card reveal">
+          <span class="result-label">Age estimation</span>
+          <div class="ring" id="age-ring"><strong id="age-value">--</strong></div>
+          <p id="age-range">Waiting for inference...</p>
+        </article>
+
+        <article class="result-card reveal">
+          <span class="result-label">Gender signal</span>
+          <div class="ring" id="gender-ring"><strong id="gender-value">--</strong></div>
+          <p id="gender-meta">Waiting for inference...</p>
+        </article>
+
+        <article class="result-card reveal">
+          <span class="result-label">Confidence</span>
+          <div class="ring" id="confidence-ring"><strong id="confidence-value">--</strong></div>
+          <p id="confidence-meta">Model confidence and input quality.</p>
+        </article>
+
+        <article class="result-card reveal">
+          <span class="result-label">Image quality</span>
+          <div class="ring" id="quality-ring"><strong id="quality-value">--</strong></div>
+          <p id="quality-meta">Resolution, sharpness, and clarity.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" id="explain">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Explainability</p>
+        <h2>Feature bars show how the demo pipeline reaches a prediction.</h2>
+      </div>
+
+      <div class="explain-grid">
+        <article class="panel reveal">
+          <h3>Feature contribution</h3>
+          <div id="feature-bars" class="bar-stack"></div>
+        </article>
+        <article class="panel reveal">
+          <h3>Reasoning snapshot</h3>
+          <p id="reasoning-text" class="reasoning">Run an analysis to generate the reasoning summary.</p>
+          <div class="insight-row">
+            <div>
+              <span>Brightness</span>
+              <strong id="bright-value">--</strong>
+            </div>
+            <div>
+              <span>Symmetry</span>
+              <strong id="symmetry-value">--</strong>
+            </div>
+            <div>
+              <span>Warmth</span>
+              <strong id="warmth-value">--</strong>
+            </div>
+            <div>
+              <span>Texture</span>
+              <strong id="texture-value">--</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" id="architecture">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Architecture</p>
+        <h2>A clear pipeline you can present like a product team would.</h2>
+      </div>
+
+      <div class="architecture-grid">
+        <article class="pipeline-card reveal">
+          <span>01</span>
+          <h3>Input intake</h3>
+          <p>Upload, webcam capture, or demo portrait generation.</p>
+        </article>
+        <article class="pipeline-card reveal">
+          <span>02</span>
+          <h3>Preprocessing</h3>
+          <p>Center-crop, normalize, and extract quality metrics locally.</p>
+        </article>
+        <article class="pipeline-card reveal">
+          <span>03</span>
+          <h3>Inference engine</h3>
+          <p>Heuristic demo model computes age span and gender signal.</p>
+        </article>
+        <article class="pipeline-card reveal">
+          <span>04</span>
+          <h3>Explainability</h3>
+          <p>Feature bars and textual reasoning explain the outcome.</p>
+        </article>
+      </div>
+
+      <div class="stack-panel reveal">
+        <div>
+          <h3>Tech stack</h3>
+          <p>HTML, CSS, vanilla JavaScript, Canvas API, localStorage, webcam capture.</p>
+        </div>
+        <div>
+          <h3>Production path</h3>
+          <p>Replace the demo engine with a CNN API or ONNX model without changing the UI.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="ethics">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Ethics & Limits</p>
+        <h2>Strong projects also explain what they do not claim.</h2>
+      </div>
+
+      <div class="ethics-grid">
+        <article class="panel reveal">
+          <h3>Fairness note</h3>
+          <p>
+            This demo is designed for educational and presentation purposes. Gender estimation is
+            not treated as identity verification, and real deployments should use carefully
+            validated models, consent, and policy review.
+          </p>
+        </article>
+        <article class="panel reveal">
+          <h3>Limitations</h3>
+          <ul class="list">
+            <li>The local engine is a demo inference layer.</li>
+            <li>Results depend on image quality and lighting.</li>
+            <li>Real production use requires audited model training data.</li>
+          </ul>
+        </article>
+        <article class="panel reveal">
+          <h3>Upgrade path</h3>
+          <ul class="list">
+            <li>Connect a CNN inference API.</li>
+            <li>Add model versioning and monitoring.</li>
+            <li>Introduce dataset-backed validation metrics.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" id="submission">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Submission</p>
+        <h2>Everything needed for weekly internship submission and presentation.</h2>
+      </div>
+
+      <div class="submission-grid">
+        <article class="panel reveal">
+          <h3>Checklist</h3>
+          <div class="checklist">
+            <label><input type="checkbox" checked> Project title and objective</label>
+            <label><input type="checkbox" checked> Live interactive demo</label>
+            <label><input type="checkbox" checked> Explainability and ethics</label>
+            <label><input type="checkbox" checked> Architecture and tech stack</label>
+            <label><input type="checkbox" checked> Exportable report and history</label>
+          </div>
+        </article>
+        <article class="panel reveal">
+          <h3>Session history</h3>
+          <div id="history-list" class="history-list"></div>
+        </article>
+      </div>
+
+      <div class="cta-row reveal">
+        <button class="primary-btn" id="run-analysis" type="button">Run Analysis</button>
+        <button class="ghost-btn" id="clear-history" type="button">Clear History</button>
+        <button class="ghost-btn" id="copy-summary" type="button">Copy Summary</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built as a polished submission-ready prototype for gender prediction and age estimation using AI.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
